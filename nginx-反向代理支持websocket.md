@@ -1,3 +1,16 @@
+1. 直接配置
+
+```
+location /chat/ {
+    proxy_pass http://backend;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+}
+```
+
+2. 更稳定的配置
+
 ```nginx
 http {
     map $http_upgrade $connection_upgrade {

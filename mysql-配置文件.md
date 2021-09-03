@@ -1,3 +1,24 @@
+### mysql 的 docker-compose.yaml 文件
+
+```yaml
+version: '3.1'
+
+services:
+
+  db:
+    image: mysql
+    command: --default-authentication-plugin=mysql_native_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - "./mysql:/var/lib/mysql"
+      - "./mysql_conf/my.cnf:/etc/mysql/my.cnf"
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: XXXXXX
+```
+
+
 ### my.cnf
 
 ```ini

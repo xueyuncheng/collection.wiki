@@ -69,6 +69,11 @@ http {
         listen 80 default_server;
         listen [::]:80 default_server;
 
+        location / {
+            root /usr/share/nginx/html;
+            index index.html index.htm;
+        }
+
         location /api/ {
             proxy_pass http://10.6.5.121:9091/api/;
             proxy_http_version 1.1;
@@ -77,4 +82,21 @@ http {
         }
     }
 }
+```
+
+4、docker-compose.yaml
+
+```docker-compose
+version: "3"
+
+services:
+  nginx:
+    image: nginx
+    restart: always
+    ports:
+      - "9094:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./dist:/usr/share/nginx/html
+
 ```

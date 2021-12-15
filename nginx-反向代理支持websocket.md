@@ -77,6 +77,8 @@ http {
 
         location /api/ {
             proxy_pass http://10.6.5.121:9091/api/;
+            proxy_set_header Host $http_host;
+
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection "upgrade";

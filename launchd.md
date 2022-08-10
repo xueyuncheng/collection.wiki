@@ -28,4 +28,5 @@ launchctl start <label>
 launchctl stop <label>
 launchctl load -w <path>
 launchctl unload -w <path>
+launchctl list
 ```
